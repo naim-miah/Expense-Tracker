@@ -1,0 +1,302 @@
+:root{
+  --bg0:#070a14;
+  --bg1:#0b1020;
+  --card: rgba(16, 22, 44, .62);
+  --card2: rgba(12, 18, 38, .72);
+  --stroke: rgba(125, 248, 255, .22);
+
+  --text:#eaf0ff;
+  --muted: rgba(234,240,255,.72);
+
+  --c1:#7df8ff; /* cyan */
+  --c2:#b27bff; /* purple */
+  --c3:#ff4fd8; /* pink */
+  --c4:#3dff9a; /* green */
+  --warn:#ffcf5a;
+
+  --r: 18px;
+  --shadow: 0 18px 60px rgba(0,0,0,.55);
+  --glow: 0 0 24px rgba(125, 248, 255, .25);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(178,123,255,.18), transparent 55%),
+    radial-gradient(900px 700px at 85% 15%, rgba(255,79,216,.14), transparent 55%),
+    radial-gradient(900px 700px at 60% 90%, rgba(61,255,154,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+  overflow-x:hidden;
+  color-scheme: dark;
+}
+
+::selection{ background: rgba(125,248,255,.28); }
+
+/* Subtle animated “digital grid + glow” background layer */
+.bg-fx{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(125,248,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(178,123,255,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(700px 500px at 50% 30%, #000 55%, transparent 85%);
+  opacity:.8;
+  animation: drift 14s linear infinite;
+}
+@keyframes drift{
+  from{ transform: translate3d(0,0,0); }
+  to{ transform: translate3d(-48px, -48px, 0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .bg-fx{ animation:none; }
+}
+
+/* Layout */
+.container{
+  width:min(1100px, calc(100% - 32px));
+  margin: 22px auto 44px;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding: 18px 16px;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(90deg, rgba(11,16,32,.78), rgba(7,10,20,.62));
+  border-bottom: 1px solid rgba(125,248,255,.14);
+}
+
+.topbar h1{
+  margin:0 0 12px;
+  font-family: Orbitron, Inter, system-ui, sans-serif;
+  letter-spacing:.6px;
+  font-size: 22px;
+  text-shadow: 0 0 14px rgba(178,123,255,.32);
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.tab{
+  appearance:none;
+  border:1px solid rgba(125,248,255,.18);
+  background: linear-gradient(180deg, rgba(16,22,44,.55), rgba(12,18,38,.45));
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.tab:hover{ transform: translateY(-1px); border-color: rgba(125,248,255,.35); }
+.tab.active{
+  border-color: rgba(125,248,255,.55);
+  box-shadow: var(--glow), 0 16px 46px rgba(0,0,0,.35);
+  background:
+    linear-gradient(90deg, rgba(125,248,255,.18), rgba(178,123,255,.14), rgba(255,79,216,.10)),
+    linear-gradient(180deg, rgba(16,22,44,.75), rgba(12,18,38,.55));
+}
+
+/* Screens */
+.screen{ display:none; }
+.screen.active{ display:block; }
+
+/* Card */
+.card{
+  border-radius: var(--r);
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  border: 1px solid rgba(125,248,255,.18);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: conic-gradient(from 180deg, rgba(125,248,255,.20), rgba(178,123,255,.18), rgba(255,79,216,.12), rgba(61,255,154,.16), rgba(125,248,255,.20));
+  filter: blur(22px);
+  opacity:.38;
+  z-index:0;
+}
+.card > *{ position:relative; z-index:1; }
+
+h2,h3{
+  margin: 0 0 14px;
+  font-family: Orbitron, Inter, system-ui, sans-serif;
+  letter-spacing:.3px;
+}
+h2{ font-size:18px; }
+h3{ font-size:15px; color: rgba(234,240,255,.92); }
+
+/* Forms & controls */
+label{ display:flex; flex-direction:column; gap:6px; color: var(--muted); font-size: 13px; }
+input, select, button{
+  font: inherit;
+}
+input, select{
+  background: rgba(7,10,20,.55);
+  border: 1px solid rgba(125,248,255,.18);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline:none;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+input::placeholder{ color: rgba(234,240,255,.40); }
+input:focus, select:focus{
+  border-color: rgba(125,248,255,.55);
+  box-shadow: 0 0 0 4px rgba(125,248,255,.10), 0 0 24px rgba(125,248,255,.12);
+}
+
+button{
+  border: 1px solid rgba(125,248,255,.22);
+  background:
+    linear-gradient(90deg, rgba(125,248,255,.14), rgba(178,123,255,.12), rgba(255,79,216,.10)),
+    linear-gradient(180deg, rgba(16,22,44,.70), rgba(12,18,38,.55));
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  box-shadow: 0 12px 34px rgba(0,0,0,.30);
+}
+button:hover{
+  transform: translateY(-1px);
+  border-color: rgba(125,248,255,.45);
+  box-shadow: var(--glow), 0 16px 46px rgba(0,0,0,.40);
+}
+button:active{ transform: translateY(0px); }
+
+hr{
+  border:0;
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(125,248,255,.30), transparent);
+  margin: 18px 0;
+}
+
+/* Helpers */
+.row{
+  display:flex;
+  gap:12px;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  margin-bottom: 12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:12px;
+}
+.grid .full{ grid-column: 1 / -1; }
+@media (max-width: 720px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.stats{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin: 12px 0 16px;
+}
+@media (max-width: 720px){
+  .stats{ grid-template-columns: 1fr; }
+}
+.stat{
+  border-radius: var(--r);
+  border: 1px solid rgba(125,248,255,.16);
+  background: rgba(7,10,20,.45);
+  padding: 12px 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+.stat .label{
+  font-size: 12px;
+  color: var(--muted);
+}
+.stat .value{
+  margin-top: 6px;
+  font-family: Orbitron, Inter, system-ui, sans-serif;
+  font-size: 20px;
+  letter-spacing:.3px;
+  text-shadow: 0 0 16px rgba(125,248,255,.18);
+}
+
+/* Two-column report area */
+.two{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 14px;
+  align-items:start;
+}
+@media (max-width: 900px){
+  .two{ grid-template-columns: 1fr; }
+}
+
+/* Lists (works even if JS injects divs) */
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.list > *{
+  border-radius: 14px;
+  border: 1px solid rgba(125,248,255,.14);
+  background: rgba(7,10,20,.40);
+  padding: 10px 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+}
+.list > *:hover{
+  border-color: rgba(125,248,255,.32);
+  box-shadow: 0 0 18px rgba(125,248,255,.10), 0 14px 30px rgba(0,0,0,.22);
+}
+
+/* Chart canvas container polish */
+canvas{
+  width:100% !important;
+  height:auto !important;
+  background: rgba(7,10,20,.25);
+  border-radius: 14px;
+  border: 1px solid rgba(125,248,255,.10);
+  padding: 10px;
+}
+
+/* Footer */
+.footer{
+  width:min(1100px, calc(100% - 32px));
+  margin: 0 auto 24px;
+  color: rgba(234,240,255,.55);
+  text-align:center;
+}
+
+/* Make month/date inputs feel consistent */
+input[type="date"], input[type="month"]{ min-height: 42px; }
+
+html, body { height: 100%; }
+
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* your <main class="container"> */
+.container{
+  flex: 1;           /* takes remaining space */
+}
+
+/* your footer */
+.footer{
+  margin-top: auto;  /* pushes footer to bottom */
+}

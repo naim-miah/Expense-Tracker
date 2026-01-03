@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Expense Tracker</title>
+
+  <!-- Digital-ish fonts (optional but helps the vibe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Background FX layer -->
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <h1>Expense Tracker</h1>
+    <nav class="tabs">
+      <button type="button" class="tab active" data-screen="screen-transactions">Transactions</button>
+      <button type="button" class="tab" data-screen="screen-add">Add</button>
+      <button type="button" class="tab" data-screen="screen-report">Monthly Report</button>
+      <button type="button" class="tab" data-screen="screen-budgets">Budgets</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TRANSACTIONS -->
+    <section id="screen-transactions" class="screen active">
+      <div class="card">
+        <h2>Transactions</h2>
+
+        <div class="row">
+          <label>
+            Month
+            <input type="month" id="filterMonth" />
+          </label>
+
+          <label>
+            Category
+            <select id="filterCategory">
+              <option value="">All</option>
+            </select>
+          </label>
+
+          <button id="btnRefresh">Refresh</button>
+        </div>
+
+        <div id="txList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ADD -->
+    <section id="screen-add" class="screen">
+      <div class="card">
+        <h2>Add transaction</h2>
+
+        <form id="txForm" class="grid">
+          <label>
+            Type
+            <select id="txType" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+
+          <label>
+            Amount
+            <input id="txAmount" type="number" step="0.01" min="0.01" required />
+          </label>
+
+          <label>
+            Category
+            <select id="txCategory" required></select>
+          </label>
+
+          <label>
+            Date
+            <input id="txDate" type="date" required />
+          </label>
+
+          <label class="full">
+            Note
+            <input id="txNote" type="text" placeholder="Optional" />
+          </label>
+
+          <button class="full" type="submit">Add</button>
+        </form>
+
+        <hr />
+
+        <h3>Add category</h3>
+        <form id="catForm" class="row">
+          <input id="catName" placeholder="Category name (e.g., Coffee)" />
+          <select id="catKind">
+            <option value="expense">expense</option>
+            <option value="income">income</option>
+            <option value="both">both</option>
+          </select>
+          <button type="submit">Add category</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="screen-report" class="screen">
+      <div class="card">
+        <h2>Monthly report</h2>
+
+        <div class="row">
+          <label>
+            Month
+            <input type="month" id="reportMonth" />
+          </label>
+          <button id="btnLoadReport">Load</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Income</div>
+            <div class="value" id="repIncome">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Expense</div>
+            <div class="value" id="repExpense">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Savings</div>
+            <div class="value" id="repSavings">0</div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <h3>Expense by category</h3>
+            <canvas id="chart"></canvas>
+          </div>
+          <div>
+            <h3>Top categories</h3>
+            <div id="topCats" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGETS -->
+    <section id="screen-budgets" class="screen">
+      <div class="card">
+        <h2>Budgets</h2>
+
+        <div class="row">
+          <label>
+            Month
+            <input type="month" id="budgetMonth" />
+          </label>
+          <button id="btnLoadBudgets">Load</button>
+        </div>
+        <div id="budgetSummary" class="stats"></div>
+
+        <div id="budgetList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© 2026 Naim — Expense Tracker</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
